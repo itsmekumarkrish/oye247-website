@@ -5,6 +5,8 @@ import { SOFTWARE_SCREENS, type SoftwareScreen } from "@/data/site";
 
 export function HeroShowcase() {
   const [activeId, setActiveId] = useState<SoftwareScreen["id"]>("pos");
+  const [mobileView, setMobileView] = useState<"mobile" | "desktop">("mobile");
+
   const screen =
     SOFTWARE_SCREENS.find((item) => item.id === activeId) ??
     SOFTWARE_SCREENS[0];
@@ -13,11 +15,43 @@ export function HeroShowcase() {
     <div className="flex h-full flex-1 flex-col gap-2.5 sm:gap-3">
       {/* Top product screen switcher */}
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-        <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[var(--cobalt)]" />
-          <span className="whitespace-nowrap font-mono text-xs font-semibold text-[var(--ink-primary)]">
-            {screen.code}
-          </span>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-[var(--cobalt)]" />
+            <span className="whitespace-nowrap font-mono text-xs font-semibold text-[var(--ink-primary)]">
+              {screen.code}
+            </span>
+          </div>
+
+          {/* Mobile-only device switcher (defaults to Mobile card only) */}
+          <div
+            className="inline-flex items-center gap-0.5 rounded-md border border-[var(--border-grid)] bg-white p-0.5 sm:hidden"
+            role="group"
+            aria-label="Preview device view"
+          >
+            <button
+              type="button"
+              onClick={() => setMobileView("mobile")}
+              className={`cursor-pointer rounded px-2 py-0.5 font-mono text-[11px] font-medium transition-colors ${
+                mobileView === "mobile"
+                  ? "bg-[var(--cobalt)] text-white"
+                  : "text-[var(--ink-secondary)]"
+              }`}
+            >
+              Mobile
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileView("desktop")}
+              className={`cursor-pointer rounded px-2 py-0.5 font-mono text-[11px] font-medium transition-colors ${
+                mobileView === "desktop"
+                  ? "bg-[var(--cobalt)] text-white"
+                  : "text-[var(--ink-secondary)]"
+              }`}
+            >
+              Desktop
+            </button>
+          </div>
         </div>
 
         <div
@@ -57,7 +91,11 @@ export function HeroShowcase() {
       {/* Option H: Modular Blue & White Bento Product Grid */}
       <div className="grid flex-1 grid-cols-1 items-stretch gap-2.5 sm:grid-cols-12 sm:gap-3">
         {/* Left Bento Card: Desktop Interface */}
-        <div className="flex flex-col justify-between gap-2.5 rounded-2xl border border-[var(--border-grid)] bg-white p-3 shadow-sm sm:col-span-7 sm:gap-3 sm:p-4">
+        <div
+          className={`${
+            mobileView === "desktop" ? "flex" : "hidden sm:flex"
+          } flex-col justify-between gap-2.5 rounded-2xl border border-[var(--border-grid)] bg-white p-3.5 shadow-sm sm:col-span-7 sm:gap-3 sm:p-4`}
+        >
           <div className="space-y-2.5 sm:space-y-3">
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm font-semibold tracking-tight text-[var(--ink-primary)]">
@@ -122,7 +160,9 @@ export function HeroShowcase() {
             </div>
 
             <div className="flex items-center justify-between gap-2 rounded-xl bg-[var(--cobalt)] px-3 py-2.5 text-xs font-semibold text-white sm:px-3.5">
-              <span className="whitespace-nowrap">{screen.desktopFooterLeft}</span>
+              <span className="whitespace-nowrap">
+                {screen.desktopFooterLeft}
+              </span>
               <span className="shrink-0 whitespace-nowrap font-mono">
                 {screen.desktopFooterRight}
               </span>
@@ -131,9 +171,13 @@ export function HeroShowcase() {
         </div>
 
         {/* Right Stacked Bento Cards: Mobile + Connected Module */}
-        <div className="flex flex-col gap-2.5 sm:col-span-5 sm:gap-3">
+        <div
+          className={`${
+            mobileView === "mobile" ? "flex" : "hidden sm:flex"
+          } flex-col gap-2.5 sm:col-span-5 sm:gap-3`}
+        >
           {/* Top Right Solid Cobalt Mobile Card */}
-          <div className="flex flex-1 flex-col justify-between gap-2 rounded-2xl bg-[var(--cobalt)] p-3 text-white shadow-sm sm:gap-2.5 sm:p-3.5">
+          <div className="flex flex-1 flex-col justify-between gap-2.5 rounded-2xl bg-[var(--cobalt)] p-4 text-white shadow-sm sm:p-3.5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm font-semibold tracking-tight">
                 {screen.mobileTitle}
@@ -143,7 +187,7 @@ export function HeroShowcase() {
               </span>
             </div>
 
-            <div className="flex items-center justify-between gap-2 rounded-xl bg-white/15 px-3 py-2">
+            <div className="flex items-center justify-between gap-2 rounded-xl bg-white/15 px-3 py-2.5 sm:py-2">
               <span className="truncate text-xs text-blue-50">
                 {screen.mobileHighlightLabel}
               </span>
@@ -153,12 +197,10 @@ export function HeroShowcase() {
             </div>
 
             <div className="space-y-1.5">
-              {screen.mobileSubRows.map((row, index) => (
+              {screen.mobileSubRows.map((row) => (
                 <div
                   key={row.label}
-                  className={`${
-                    index > 0 ? "hidden sm:flex" : "flex"
-                  } items-center justify-between gap-2 rounded-lg bg-white/10 px-2.5 py-1.5 text-xs`}
+                  className="flex items-center justify-between gap-2 rounded-lg bg-white/10 px-2.5 py-2 text-xs sm:py-1.5"
                 >
                   <span className="truncate text-blue-100">{row.label}</span>
                   <span className="shrink-0 font-mono font-semibold text-white">
@@ -169,7 +211,7 @@ export function HeroShowcase() {
             </div>
           </div>
 
-          {/* Bottom Right White Bento Card (desktop/tablet only to keep mobile uncluttered) */}
+          {/* Bottom Right White Bento Card (desktop/tablet only) */}
           <div className="hidden flex-col justify-between rounded-2xl border border-[var(--border-grid)] bg-white p-3.5 shadow-sm sm:flex">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
