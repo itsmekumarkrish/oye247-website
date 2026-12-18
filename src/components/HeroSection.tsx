@@ -31,33 +31,33 @@ export function HeroSection() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <a
                   href="#contact"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-md bg-[var(--cobalt)] px-3 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--cobalt-hover)] sm:gap-2 sm:px-5 sm:text-sm"
+                  className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-[var(--cobalt)] px-4 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[var(--cobalt-hover)] sm:gap-2 sm:px-5 sm:text-sm"
                 >
                   <span>Book a Free Demo</span>
                   <ArrowRightIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </a>
                 <a
                   href="#capabilities"
-                  className="inline-flex items-center justify-center gap-2 rounded-md border border-[var(--border-grid)] bg-white px-3 py-2.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-subtle)] sm:px-5 sm:text-sm"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border border-[var(--border-grid)] bg-white px-4 py-2.5 text-[13px] font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-subtle)] sm:px-5 sm:text-sm"
                 >
                   <span>Explore Products</span>
                 </a>
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+            <div className="grid grid-cols-3 divide-x divide-[var(--border-inner)] overflow-hidden rounded-xl border border-[var(--border-grid)] bg-white shadow-xs sm:gap-3 sm:divide-x-0 sm:overflow-visible sm:rounded-none sm:border-0 sm:bg-transparent sm:shadow-none">
               {HERO_METRICS.map((metric) => (
                 <div
                   key={metric.label}
-                  className="flex flex-col justify-between rounded-xl border border-[var(--border-grid)] bg-white px-2.5 py-2 shadow-xs sm:px-3.5 sm:py-3"
+                  className="flex flex-col justify-between px-2 py-2.5 sm:rounded-xl sm:border sm:border-[var(--border-grid)] sm:bg-white sm:px-3.5 sm:py-3 sm:shadow-xs"
                 >
-                  <p className="truncate font-mono text-xs font-semibold tracking-tight text-[var(--ink-primary)] sm:text-sm">
+                  <p className="font-mono text-[11px] font-semibold tracking-tight text-[var(--ink-primary)] sm:text-sm">
                     {metric.value}
                   </p>
-                  <p className="mt-0.5 truncate text-[10px] leading-tight text-[var(--ink-secondary)] sm:mt-1 sm:text-xs">
+                  <p className="mt-0.5 text-[11px] leading-tight text-[var(--ink-secondary)] sm:mt-1 sm:text-xs">
                     {metric.label}
                   </p>
                 </div>

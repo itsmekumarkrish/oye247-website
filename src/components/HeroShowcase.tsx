@@ -27,6 +27,12 @@ export function HeroShowcase() {
         >
           {SOFTWARE_SCREENS.map((item) => {
             const selected = item.id === screen.id;
+            const mobileLabel =
+              item.id === "pos"
+                ? "POS & QR"
+                : item.id === "ai"
+                  ? "WhatsApp AI"
+                  : item.tabLabel;
             return (
               <button
                 key={item.id}
@@ -34,13 +40,14 @@ export function HeroShowcase() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setActiveId(item.id)}
-                className={`cursor-pointer truncate rounded-md px-2 py-1.5 text-center font-mono text-[11px] font-medium transition-colors sm:px-2.5 sm:py-1 sm:text-xs ${
+                className={`cursor-pointer whitespace-nowrap rounded-md px-2 py-1.5 text-center font-mono text-[11px] font-medium transition-colors sm:px-2.5 sm:py-1 sm:text-xs ${
                   selected
                     ? "bg-[var(--cobalt)] text-white"
                     : "text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)]"
                 }`}
               >
-                {item.tabLabel}
+                <span className="sm:hidden">{mobileLabel}</span>
+                <span className="hidden sm:inline">{item.tabLabel}</span>
               </button>
             );
           })}
@@ -82,7 +89,7 @@ export function HeroShowcase() {
               {screen.desktopTiles.map((tile) => (
                 <div
                   key={tile.title}
-                  className={`rounded-xl border p-2 transition-colors sm:p-3 ${
+                  className={`rounded-xl border p-2.5 transition-colors sm:p-3 ${
                     tile.highlighted
                       ? "border-[var(--cobalt-border)] bg-[var(--cobalt-soft)]"
                       : "border-[var(--border-inner)] bg-[var(--bg-canvas)]"
@@ -114,8 +121,8 @@ export function HeroShowcase() {
               </span>
             </div>
 
-            <div className="flex items-center justify-between gap-2 rounded-xl bg-[var(--cobalt)] px-3 py-2 text-xs font-semibold text-white sm:px-3.5 sm:py-2.5">
-              <span className="truncate">{screen.desktopFooterLeft}</span>
+            <div className="flex items-center justify-between gap-2 rounded-xl bg-[var(--cobalt)] px-3 py-2.5 text-xs font-semibold text-white sm:px-3.5">
+              <span className="whitespace-nowrap">{screen.desktopFooterLeft}</span>
               <span className="shrink-0 whitespace-nowrap font-mono">
                 {screen.desktopFooterRight}
               </span>
@@ -146,10 +153,12 @@ export function HeroShowcase() {
             </div>
 
             <div className="space-y-1.5">
-              {screen.mobileSubRows.map((row) => (
+              {screen.mobileSubRows.map((row, index) => (
                 <div
                   key={row.label}
-                  className="flex items-center justify-between gap-2 rounded-lg bg-white/10 px-2.5 py-1.5 text-xs"
+                  className={`${
+                    index > 0 ? "hidden sm:flex" : "flex"
+                  } items-center justify-between gap-2 rounded-lg bg-white/10 px-2.5 py-1.5 text-xs`}
                 >
                   <span className="truncate text-blue-100">{row.label}</span>
                   <span className="shrink-0 font-mono font-semibold text-white">

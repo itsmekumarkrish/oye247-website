@@ -85,8 +85,8 @@ export const NAV_LINKS = [
 ] as const;
 
 export const HERO_METRICS = [
-  { value: "3-Click POS", label: "Billing & KOT" },
-  { value: "Win + Android", label: "Desktop & Mobile" },
+  { value: "3-Click POS", label: "KOT & Billing" },
+  { value: "Win + Android", label: "EXE & APK" },
   { value: "58 / 80mm", label: "BLE · USB · LAN" },
 ] as const;
 
