@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f5f8ff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #edf2ff;
+  --ink-primary: #0f172a;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+  --border-grid: #cbd5e1;
+  --border-inner: #e2e8f0;
+  --cobalt: #1d4ed8;
+  --cobalt-hover: #1e40af;
+  --cobalt-soft: #eff6ff;
+  --cobalt-border: #bfdbfe;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code,
+  kbd,
+  pre,
+  .font-mono {
+    font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+}
+
+.blueprint-grid {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 75% 55% at 75% 10%, rgba(29, 78, 216, 0.11), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 15% 85%, rgba(59, 130, 246, 0.08), transparent 60%),
+    radial-gradient(rgba(29, 78, 216, 0.12) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+.blueprint-grid-dense {
+  background-image: radial-gradient(rgba(29, 78, 216, 0.1) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
