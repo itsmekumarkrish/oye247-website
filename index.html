@@ -70,7 +70,7 @@
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     
     <!-- Styles -->
-    <link rel="stylesheet" href="style.css?v=34">
+    <link rel="stylesheet" href="style.css?v=43">
 </head>
 <body>
 
@@ -101,6 +101,7 @@
                 <a href="#how-it-works">How It Works</a>
                 <a href="#faq">FAQ</a>
                 <a href="#contact">Contact</a>
+                <button class="btn btn-primary open-contact-modal" data-mode="automation">Start Automation <i class="ph ph-arrow-right"></i></button>
             </div>
         </div>
     </div>
@@ -116,6 +117,40 @@
                 <div class="hero-cta">
                     <a href="https://wa.me/1234567890?text=Hi,%20I%20want%20to%20automate%20my%20CRM%20and%20business%20workflows%20using%20AI.%20Can%20you%20help%20me?" class="btn btn-wa" target="_blank" rel="noopener noreferrer"><i class="ph ph-whatsapp-logo"></i> View Live Demo</a>
                     <button class="btn btn-primary open-contact-modal" data-mode="automation">Start Automation <i class="ph ph-arrow-right"></i></button>
+                </div>
+                <div class="mobile-hero-snapshot" aria-hidden="true">
+                    <div class="mhs-top">
+                        <span class="mhs-status"><span class="mhs-dot"></span> Live CRM &amp; AI Pipeline</span>
+                        <span class="mhs-tag">Synced 24/7</span>
+                    </div>
+                    <div class="mhs-metrics">
+                        <div class="mhs-stat">
+                            <strong>1.4s</strong>
+                            <span>AI Reply</span>
+                        </div>
+                        <div class="mhs-stat">
+                            <strong>94%</strong>
+                            <span>Qualified</span>
+                        </div>
+                        <div class="mhs-stat">
+                            <strong>3X</strong>
+                            <span>Bookings</span>
+                        </div>
+                    </div>
+                    <div class="mhs-feed">
+                        <div class="mhs-row">
+                            <span class="mhs-row-label"><i class="ph ph-whatsapp-logo"></i> WhatsApp Lead Captured</span>
+                            <span class="mhs-pill">Auto-Qualified</span>
+                        </div>
+                        <div class="mhs-row">
+                            <span class="mhs-row-label"><i class="ph ph-kanban"></i> CRM Stage &amp; Calendar</span>
+                            <span class="mhs-pill mhs-pill-violet">Demo Booked</span>
+                        </div>
+                        <div class="mhs-row">
+                            <span class="mhs-row-label"><i class="ph ph-paper-plane-tilt"></i> Follow-Up Sequence</span>
+                            <span class="mhs-pill">Running 24/7</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -244,22 +279,32 @@
     <section class="how-it-works" id="how-it-works">
         <div class="container">
             <div class="section-header text-center">
+                <span class="steps-mobile-badge">ONBOARDING</span>
                 <h2>Simple <span class="text-gradient">3-Step</span> Setup</h2>
             </div>
             <div class="grid-3">
-                <div class="card glass">
+                <div class="card glass step-item-1">
                     <div class="step-number">1</div>
-                    <h3>Connect Channels</h3>
+                    <div class="step-head">
+                        <h3>Connect Channels</h3>
+                        <span class="step-time step-time--violet">15 mins</span>
+                    </div>
                     <p>Link your website forms, WhatsApp Business, ad campaigns, and existing CRM into one hub.</p>
                 </div>
-                <div class="card glass">
+                <div class="card glass step-item-2">
                     <div class="step-number">2</div>
-                    <h3>Automate Flows</h3>
+                    <div class="step-head">
+                        <h3>Automate Flows</h3>
+                        <span class="step-time">24 hrs</span>
+                    </div>
                     <p>OyeHQ configures custom AI qualification scripts, pipeline rules, and instant team alerts.</p>
                 </div>
-                <div class="card glass">
+                <div class="card glass step-item-3">
                     <div class="step-number">3</div>
-                    <h3>Convert 24/7</h3>
+                    <div class="step-head">
+                        <h3>Convert 24/7</h3>
+                        <span class="step-time step-time--teal">Live</span>
+                    </div>
                     <p>Leads are engaged instantly, booked onto your calendar, and tracked live in your CRM.</p>
                 </div>
             </div>
@@ -472,13 +517,15 @@
     <section class="faq fade-up" id="faq">
         <div class="container">
             <div class="section-header text-center">
+                <span class="faq-mobile-badge">QUICK ANSWERS</span>
                 <h2>Frequently Asked <span class="text-gradient">Questions</span></h2>
                 <p>Everything you need to know before getting started with AI automation.</p>
             </div>
             <div class="faq-container">
                 <div class="faq-item">
                     <button class="faq-question">
-                        <span>How does AI automation work for my business?</span>
+                        <span class="faq-num">01</span>
+                        <span class="faq-q-text">How does AI automation work for my business?</span>
                         <i class="ph ph-plus faq-icon"></i>
                     </button>
                     <div class="faq-answer">
@@ -489,7 +536,8 @@
                 </div>
                 <div class="faq-item">
                     <button class="faq-question">
-                        <span>Do I need technical knowledge to use this?</span>
+                        <span class="faq-num">02</span>
+                        <span class="faq-q-text">Do I need technical knowledge to use this?</span>
                         <i class="ph ph-plus faq-icon"></i>
                     </button>
                     <div class="faq-answer">
@@ -500,7 +548,8 @@
                 </div>
                 <div class="faq-item">
                     <button class="faq-question">
-                        <span>Can this integrate with WhatsApp and my CRM?</span>
+                        <span class="faq-num">03</span>
+                        <span class="faq-q-text">Can this integrate with WhatsApp and my CRM?</span>
                         <i class="ph ph-plus faq-icon"></i>
                     </button>
                     <div class="faq-answer">
@@ -511,7 +560,8 @@
                 </div>
                 <div class="faq-item">
                     <button class="faq-question">
-                        <span>How quickly can I get started?</span>
+                        <span class="faq-num">04</span>
+                        <span class="faq-q-text">How quickly can I get started?</span>
                         <i class="ph ph-plus faq-icon"></i>
                     </button>
                     <div class="faq-answer">
@@ -522,7 +572,8 @@
                 </div>
                 <div class="faq-item">
                     <button class="faq-question">
-                        <span>Will this replace my team?</span>
+                        <span class="faq-num">05</span>
+                        <span class="faq-q-text">Will this replace my team?</span>
                         <i class="ph ph-plus faq-icon"></i>
                     </button>
                     <div class="faq-answer">
@@ -533,7 +584,8 @@
                 </div>
                 <div class="faq-item">
                     <button class="faq-question">
-                        <span>Is this suitable for small businesses?</span>
+                        <span class="faq-num">06</span>
+                        <span class="faq-q-text">Is this suitable for small businesses?</span>
                         <i class="ph ph-plus faq-icon"></i>
                     </button>
                     <div class="faq-answer">
@@ -544,7 +596,8 @@
                 </div>
                 <div class="faq-item">
                     <button class="faq-question">
-                        <span>Will this work for my specific industry?</span>
+                        <span class="faq-num">07</span>
+                        <span class="faq-q-text">Will this work for my specific industry?</span>
                         <i class="ph ph-plus faq-icon"></i>
                     </button>
                     <div class="faq-answer">
@@ -555,7 +608,8 @@
                 </div>
                 <div class="faq-item">
                     <button class="faq-question">
-                        <span>How secure is my data?</span>
+                        <span class="faq-num">08</span>
+                        <span class="faq-q-text">How secure is my data?</span>
                         <i class="ph ph-plus faq-icon"></i>
                     </button>
                     <div class="faq-answer">
@@ -566,7 +620,8 @@
                 </div>
                 <div class="faq-item">
                     <button class="faq-question">
-                        <span>What kind of results can I expect?</span>
+                        <span class="faq-num">09</span>
+                        <span class="faq-q-text">What kind of results can I expect?</span>
                         <i class="ph ph-plus faq-icon"></i>
                     </button>
                     <div class="faq-answer">
@@ -574,6 +629,10 @@
                             <p>Businesses typically see faster response times, higher lead conversions, and improved customer experience.</p>
                         </div>
                     </div>
+                </div>
+                <div class="faq-mobile-footer">
+                    <span>Still have questions?</span>
+                    <button type="button" class="faq-ask-btn">Ask OyeHQ <i class="ph ph-arrow-right"></i></button>
                 </div>
             </div>
         </div>
@@ -669,15 +728,33 @@
                 <div class="impact-grid">
                     <div class="impact-item">
                         <div class="impact-value">90%</div>
-                        <div class="impact-label">Reduction in Manual Tasks</div>
+                        <div class="impact-copy">
+                            <div class="impact-meta">
+                                <div class="impact-label">Reduction in Manual Tasks</div>
+                                <span class="impact-badge">Automated</span>
+                            </div>
+                            <p class="impact-sub">Auto-syncs leads, tags &amp; follow-ups</p>
+                        </div>
                     </div>
-                    <div class="impact-item">
+                    <div class="impact-item impact-item--violet">
                         <div class="impact-value">3X</div>
-                        <div class="impact-label">Increase in Lead Response</div>
+                        <div class="impact-copy">
+                            <div class="impact-meta">
+                                <div class="impact-label">Increase in Lead Response</div>
+                                <span class="impact-badge impact-badge--violet">Instant</span>
+                            </div>
+                            <p class="impact-sub">Replies in seconds on WhatsApp &amp; Voice</p>
+                        </div>
                     </div>
-                    <div class="impact-item">
+                    <div class="impact-item impact-item--live">
                         <div class="impact-value">24/7</div>
-                        <div class="impact-label">Global Availability</div>
+                        <div class="impact-copy">
+                            <div class="impact-meta">
+                                <div class="impact-label">Global Availability</div>
+                                <span class="impact-badge">Active</span>
+                            </div>
+                            <p class="impact-sub">Zero missed inquiries nights or weekends</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -760,7 +837,7 @@
     </div>
 
     <!-- Scripts -->
-    <script src="main.js?v=2"></script>
+    <script src="main.js?v=3"></script>
 
     <!-- Contact Modal -->
     <div class="modal-overlay" id="contact-modal">

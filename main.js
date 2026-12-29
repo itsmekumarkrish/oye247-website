@@ -374,6 +374,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Open the first FAQ item by default on mobile to highlight the Numbered + Ring design
+    if (window.innerWidth <= 768 && faqItems.length > 0) {
+        const firstFaq = faqItems[0];
+        const firstAns = firstFaq.querySelector('.faq-answer');
+        firstFaq.classList.add('active');
+        if (firstAns) firstAns.style.maxHeight = firstAns.scrollHeight + 'px';
+    }
+
+    const faqAskBtn = document.querySelector('.faq-ask-btn');
+    if (faqAskBtn && chatbotTrigger) {
+        faqAskBtn.addEventListener('click', () => {
+            if (!chatbotWindow || chatbotWindow.style.display !== 'flex') {
+                chatbotTrigger.click();
+            }
+        });
+    }
+
     // --- Modal Logic ---
     const contactModal = document.getElementById('contact-modal');
     const openModalBtns = document.querySelectorAll('.open-contact-modal');
