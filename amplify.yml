@@ -1,0 +1,20 @@
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - rm -rf dist
+        - mkdir -p dist
+        - cp index.html style.css main.js manifest.json robots.txt sitemap.xml dist/
+        - |
+          for page in privacy-policy terms-of-service refund-policy disclaimer contact manager-portal; do
+            if [ -f "${page}.html" ]; then
+              cp "${page}.html" "dist/${page}.html"
+              mkdir -p "dist/${page}"
+              cp "${page}.html" "dist/${page}/index.html"
+            fi
+          done
+  artifacts:
+    baseDirectory: dist
+    files:
+      - "**/*"
